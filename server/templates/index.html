@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Group Chat</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/styles.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     AUTHENTICATION PAGE
+========================================================= -->
+
+<div
+    id="authPage"
+    class="auth-page"
+>
+
+
+    <div class="auth-card">
+
+
+        <div class="auth-logo">
+            💬
+        </div>
+
+
+        <h1>
+            Group Chat
+        </h1>
+
+
+        <!-- =================================================
+             JOIN FORM (NO PASSWORD AUTH)
+        ================================================== -->
+
+        <form
+            id="loginForm"
+            class="auth-form"
+        >
+
+            <label>
+                Display Name / Client Name
+            </label>
+
+            <input
+                id="loginUsername"
+                type="text"
+                placeholder="Enter your name (e.g. Alice, Bob)"
+                maxlength="30"
+                required
+            >
+
+            <div
+                id="loginError"
+                class="form-message error"
+            >
+            </div>
+
+            <button
+                type="submit"
+                id="loginButton"
+                class="primary-button"
+            >
+                Join Chat
+            </button>
+
+        </form>
+
+        <div id="registerForm" class="hidden"></div>
+        <div id="loginTab" class="hidden"></div>
+        <div id="registerTab" class="hidden"></div>
+        <div id="registerSuccess" class="hidden"></div>
+        <div id="registerError" class="hidden"></div>
+
+        <div class="auth-footer">
+            <span id="userLimit">
+                Dynamic Load Balanced Group Chat
+            </span>
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     CHAT APPLICATION
+========================================================= -->
+
+<div
+    id="chatPage"
+    class="chat-app hidden"
+>
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-header">
+
+
+            <div class="brand">
+
+
+                <div class="brand-icon">
+                    💬
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        Group Chat
+                    </h2>
+
+                    <span>
+                        Real-time messaging
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             CURRENT USER
+        ================================================== -->
+
+        <div class="current-user">
+
+
+            <div
+                id="currentUserAvatar"
+                class="avatar"
+            >
+            </div>
+
+
+            <div class="current-user-info">
+
+
+                <strong
+                    id="currentUserName"
+                >
+                </strong>
+
+
+                <span
+                    id="currentUsername"
+                >
+                </span>
+
+
+            </div>
+
+
+            <div class="online-dot">
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             ONLINE USERS
+        ================================================== -->
+
+        <div class="users-section">
+
+
+            <div class="users-title">
+
+
+                <span>
+                    ONLINE USERS
+                </span>
+
+
+                <span
+                    id="userCount"
+                    class="user-count"
+                >
+                    0
+                </span>
+
+
+            </div>
+
+
+            <div
+                id="usersList"
+                class="users-list"
+            >
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             LOGOUT
+        ================================================== -->
+
+        <div class="sidebar-footer">
+
+
+            <button
+                id="logoutButton"
+                class="logout-button"
+            >
+                🚪 Logout
+            </button>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CHAT
+    ====================================================== -->
+
+    <main class="chat-container">
+
+
+        <!-- CHAT HEADER -->
+
+        <header class="chat-header">
+
+
+            <div>
+
+
+                <h1>
+                    General Chat
+                </h1>
+
+
+                <p id="onlineText">
+                    0 users online
+                </p>
+
+
+            </div>
+
+
+            <div
+                id="connectionStatus"
+                class="connection-status disconnected"
+            >
+
+                <span></span>
+
+                Disconnected
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             MESSAGES
+        ================================================== -->
+
+        <section
+            id="messagesContainer"
+            class="messages-container"
+        >
+
+
+            <div
+                id="emptyChat"
+                class="empty-chat"
+            >
+
+
+                <div class="empty-icon">
+                    💬
+                </div>
+
+
+                <h2>
+                    No messages yet
+                </h2>
+
+
+                <p>
+                    Start the conversation!
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             CHAT ERROR
+        ================================================== -->
+
+        <div
+            id="chatError"
+            class="chat-error hidden"
+        >
+
+
+            <span
+                id="chatErrorText"
+            >
+            </span>
+
+
+            <button
+                id="closeError"
+            >
+                ×
+            </button>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             MESSAGE FORM
+        ================================================== -->
+
+        <form
+            id="messageForm"
+            class="message-form"
+        >
+
+
+            <textarea
+                id="messageInput"
+                placeholder="Type a message..."
+                maxlength="500"
+                rows="1"
+            ></textarea>
+
+
+            <div class="message-form-footer">
+
+
+                <span id="characterCount">
+                    0/500
+                </span>
+
+
+                <button
+                    type="submit"
+                    id="sendButton"
+                    disabled
+                >
+                    Send ➤
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     OUR JAVASCRIPT (NATIVE WEBSOCKETS)
+========================================================= -->
+
+<script
+    src="/static/script.js"
+></script>
+
+
+</body>
+
+</html>
